@@ -1,0 +1,16 @@
+# Ignore node_modules
+node_modules/
+jeevansetu-backend/node_modules/
+jeevansetu-frontend/node_modules/
+
+# Ignore environment variables
+.env
+jeevansetu-backend/.env
+jeevansetu-frontend/.env
+
+# Ignore OS generated files
+.DS_Store
+*.DS_Store
+
+# Ignore specific files as requested
+Project_Presentation_Guide.md

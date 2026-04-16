@@ -3,6 +3,9 @@
 **Project Overview :-
 **JeevanSetu is a MERN-stack application that connects blood/plasma donors and recipients in real time. Donors and recipients register with detailed profiles, manage availability, and handle requests via a consistent, themed UI. The platform handles role-based onboarding, secure JWT authentication (access + HttpOnly refresh tokens), request management with full status tracking, donor matching, and auto-logged donation histories, giving both sides clear visibility into every step of the donation lifecycle\*\*\*\*
 
+## Team & Contributors
+This project was developed collaboratively by **Amruth Badi** (Lead Frontend Developer), **Madhav P**, and **Guruprasad Charati**. Amruth spearheaded the complete frontend architecture, focusing heavily on the React SPA, Tailwind styling, Framer Motion animations, and the seamless user experience needed for critical emergency response.
+
 ## Table of contents
 
 1. [Quick start](#quick-start)
@@ -125,12 +128,12 @@ When you wipe the database, recreate these six accounts to cover all flows:
 
 | Email                         | Password            | Role                   | Notes                                          |
 | ----------------------------- | ------------------- | ---------------------- | ---------------------------------------------- |
-| `madhavp2023@gmail.com`       | `madhavptest1@2025` | Donor                  | Primary donor for request matching and history |
-| `madhavp014@gmail.com`        | `madhavptest2@2025` | Donor                  | Secondary donor for concurrent match tests     |
-| `madhavp2023@klebcahubli.com` | `madhavtest3@2025`  | Recipient              | Creates Request A (e.g., A+ blood, Hubballi)   |
-| `madhavjob2025@gmail.com`     | `madhavtest4@2025`  | Recipient              | Creates Request B (e.g., O- blood, Bengaluru)  |
-| `madhavjeevansetu@gmail.com`  | `madhavtest5@2025`  | Donor/Recipient (flex) | Spare account for OTP/forgot-password testing  |
-| `mjeevansetu@gmail.com`       | `madhavtest6@2025`  | Donor/Recipient (flex) | Spare account for additional scenarios         |
+| `amruthbadi@gmail.com`        | `test@123`          | Donor                  | Primary donor for request matching and history |
+| `madhavp@gmail.com`           | `test@123`          | Donor                  | Secondary donor for concurrent match tests     |
+| `guruprasad@klebcahubli.com`  | `test@123`          | Recipient              | Creates Request A (e.g., A+ blood, Hubballi)   |
+| `testjob2025@gmail.com`       | `test@123`          | Recipient              | Creates Request B (e.g., O- blood, Bengaluru)  |
+| `testjeevansetu@gmail.com`    | `test@123`          | Donor/Recipient (flex) | Spare account for OTP/forgot-password testing  |
+| `mjeevansetu@gmail.com`       | `test@123`          | Donor/Recipient (flex) | Spare account for additional scenarios         |
 
 > Tip: During registration, pass `?role=donor` or `?role=recipient` in the URL to preselect the form role.
 
@@ -140,11 +143,11 @@ Use this table while re-entering data after a DB reset so every account is consi
 
 | Name            | Email                         | Role      | Blood Group | Location (Country / State / City) | Contact phone     | Availability                   | Social handles               |
 | --------------- | ----------------------------- | --------- | ----------- | --------------------------------- | ----------------- | ------------------------------ | ---------------------------- |
-| Arjun Donor     | `madhavp2023@gmail.com`       | Donor     | A+          | India / Karnataka / Hubballi      | `+91 90001 11111` | Available                      | instagram.com/arjun.donor    |
-| Meera Donor     | `madhavp014@gmail.com`        | Donor     | O-          | India / Karnataka / Bengaluru     | `+91 90002 22222` | Available                      | instagram.com/meera.donor    |
-| Priya Recipient | `madhavp2023@klebcahubli.com` | Recipient | A+          | India / Karnataka / Hubballi      | `+91 90003 33333` | n/a                            | x.com/priya.recipient        |
-| Ravi Recipient  | `madhavjob2025@gmail.com`     | Recipient | O-          | India / Karnataka / Bengaluru     | `+91 90004 44444` | n/a                            | instagram.com/ravi.recipient |
-| Spare Account 1 | `madhavjeevansetu@gmail.com`  | Donor     | B+          | India / Maharashtra / Pune        | `+91 90005 55555` | Unavailable (toggle for tests) | facebook.com/spare.one       |
+| Amruth Donor    | `amruthbadi@gmail.com`        | Donor     | A+          | India / Karnataka / Hubballi      | `+91 90001 11111` | Available                      | instagram.com/arjun.donor    |
+| Madhav Donor    | `madhavp@gmail.com`           | Donor     | O-          | India / Karnataka / Bengaluru     | `+91 90002 22222` | Available                      | instagram.com/meera.donor    |
+| Guruprasad R    | `guruprasad@klebcahubli.com`  | Recipient | A+          | India / Karnataka / Hubballi      | `+91 90003 33333` | n/a                            | x.com/priya.recipient        |
+| Test Recipient  | `testjob2025@gmail.com`       | Recipient | O-          | India / Karnataka / Bengaluru     | `+91 90004 44444` | n/a                            | instagram.com/ravi.recipient |
+| Spare Account 1 | `testjeevansetu@gmail.com`    | Donor     | B+          | India / Maharashtra / Pune        | `+91 90005 55555` | Unavailable (toggle for tests) | facebook.com/spare.one       |
 | Spare Account 2 | `mjeevansetu@gmail.com`       | Recipient | AB+         | India / Goa / Panaji              | `+91 90006 66666` | n/a                            | x.com/spare.two              |
 
 Feel free to tweak names/phones, but keep blood groups diversified to test compatibility filters.
@@ -159,13 +162,13 @@ Follow this scripted flow after creating the accounts above:
 
 2. **Recipient setup**
 
-   - `madhavp2023@klebcahubli.com`: create Request A (blood group A+, urgency High, Hubballi hospital). Ensure it appears under **Open**.
-   - `madhavjob2025@gmail.com`: create Request B (blood group O-, urgency Medium, Bengaluru). Verify toast + listing.
+   - `guruprasad@klebcahubli.com`: create Request A (blood group A+, urgency High, Hubballi hospital). Ensure it appears under **Open**.
+   - `testjob2025@gmail.com`: create Request B (blood group O-, urgency Medium, Bengaluru). Verify toast + listing.
 
 3. **Donor matching**
 
-   - `madhavp2023@gmail.com`: from donor dashboard, filter to A+ and match Request A. Confirm toast success and request moves to **Matched** on recipient side.
-   - `madhavp014@gmail.com`: match Request B similarly.
+   - `amruthbadi@gmail.com`: from donor dashboard, filter to A+ and match Request A. Confirm toast success and request moves to **Matched** on recipient side.
+   - `madhavp@gmail.com`: match Request B similarly.
 
 4. **Fulfillment and donation logging**
 
@@ -190,24 +193,24 @@ Follow this scripted flow after creating the accounts above:
 
 ### Detailed scenario walkthroughs
 
-#### Scenario A – Priya Recipient & Arjun Donor
+#### Scenario A – Guruprasad Recipient & Amruth Donor
 
-1. Register Priya (A+ recipient) and Arjun (A+ donor) using the blueprint above.
-2. Priya creates Request A with:
+1. Register Guruprasad (A+ recipient) and Amruth (A+ donor) using the blueprint above.
+2. Guruprasad creates Request A with:
    - Patient: "Riya Kulkarni" · Hospital: "KIMS Hubballi" · Quantity: 2 units · Needed By: +3 days · Urgency: High · Location: Hubballi.
-3. Arjun signs in, keeps availability toggled on, filters to blood group A+, matches Request A.
-4. Priya sees donor info populate; after coordinating offline, she marks the request **Fulfilled**.
-5. Verify Donation History entry for Arjun now shows Riya’s request with today’s date, location Hubballi, quantity 2 units.
+3. Amruth signs in, keeps availability toggled on, filters to blood group A+, matches Request A.
+4. Guruprasad sees donor info populate; after coordinating offline, she marks the request **Fulfilled**.
+5. Verify Donation History entry for Amruth now shows Riya’s request with today’s date, location Hubballi, quantity 2 units.
 
-#### Scenario B – Ravi Recipient & Meera Donor
+#### Scenario B – Test Recipient & Madhav Donor
 
-1. Ravi (O- recipient) creates Request B with Patient "Ananya Rao" at "Fortis Bengaluru", quantity 3 units, urgency Medium.
-2. Meera (O- donor) matches the request, then Ravi marks it **Cancelled** to test status regression, reopens it, and finally marks **Fulfilled**.
-3. Confirm Donation History for Meera logs only the final fulfillment entry, and Ravi’s quick stats reflect total fulfilled/cancelled counts.
+1. Test (O- recipient) creates Request B with Patient "Ananya Rao" at "Fortis Bengaluru", quantity 3 units, urgency Medium.
+2. Madhav (O- donor) matches the request, then Test marks it **Cancelled** to test status regression, reopens it, and finally marks **Fulfilled**.
+3. Confirm Donation History for Madhav logs only the final fulfillment entry, and Test's quick stats reflect total fulfilled/cancelled counts.
 
 #### Scenario C – OTP / Forgot Password
 
-1. On the Login page, click **Forgot Password**, submit `madhavjeevansetu@gmail.com`.
+1. On the Login page, click **Forgot Password**, submit `testjeevansetu@gmail.com`.
 2. Check mocked email/console log for OTP, go to Reset Password page, enter OTP + new password.
 3. Log in with the new password and ensure dashboard loads; attempt with old password to confirm it fails.
 

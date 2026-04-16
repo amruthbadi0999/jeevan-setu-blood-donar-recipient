@@ -14,7 +14,7 @@
     "development"
   ],
   "license": "(MIT)",
-  "author": "Madhav P madhavp2023@gmail.com",
+  "author": "Amruth B, Madhav P, Guruprasad C",
   "type": "module",
   "main": "server.js",
   "scripts": {
